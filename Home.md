@@ -1,1 +1,3 @@
 Welcome to the public-bodyguard wiki!
+
+This wiki is a dummy. However, it includes a technical description of the project, which was made "at great expense and at the last minute", because of what seems to the author a rather ridiculous request by *the [management](http://www.catb.org/jargon/html/M/management.html)*, reinforced with a threat of not releasing him out of the ~~snake pit~~ room in which development is to occur. (If any of those who made the decision read this, I'm hoping they will infer just how [bogus](http://www.catb.org/jargon/html/B/bogus.html) such methods of reinforcement are.) Ethical considerations aside, that page is [[here|Technical Description]].
