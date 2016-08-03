@@ -19,7 +19,7 @@ An **Event** **MUST** be sent to the MQTT server serialized as JSON, as describe
 - `uuid` - **Mobile**'s Unique ID, any unique string, but **SHOULD** be a UUID.
 - `euid` - **Event**'s Unique ID, any unique string, but **SHOULD** be a UUID generated from a host ID, sequence number, and the current time.
 - `level` - danger level of **Event**, integer, 1~3.
-- `location` - **Mobile**'s location at **Event** submission, in form of `[longitude, latitude]`
+- `location` - **Mobile**'s location at **Event** submission, in form of `[latitude, longitude]`
 
 If an **Event** has associated data (which it **MAY**), it **MUST** be sent in a binary format through the MQTT server in a separate topic, `/user/blobs` by default. A message **MUST** contain, in order:
 1. A name of the file, including the extension. It **SHOULD** include the associated **Event**'s ID.
