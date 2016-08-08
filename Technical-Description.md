@@ -17,22 +17,35 @@ In addition, the server **MUST** remove (or "cancel") **Events** of danger level
 An **Event** **MUST** be sent to the MQTT server serialized as JSON, as described in RFC 7159, through a topic associated with **Events**, `/user/event` by default. Those are the fields that an **Event** **MUST** contain:
 
 - `uuid` - **Mobile**'s Unique ID, any unique string, but **SHOULD** be a UUID.
+
 - `euid` - **Event**'s Unique ID, any unique string, but **SHOULD** be a UUID generated from a host ID and the current time.
+
 - `level` - danger level of **Event**, integer, 1~3.
+
 - `location` - **Mobile**'s location at **Event** submission, in form of `[latitude, longitude, altitude, accuracy]`
 
 If an **Event** has associated data (which it **MAY**), it **MUST** be sent in a binary format through the MQTT server in a separate topic, `/user/blobs` by default. A message **MUST** contain, in order:
+
 1. A name of the file, including the extension. It **SHOULD** include the associated **Event**'s ID.
+
 2. The string sequence `::`.
+
 3. The binary contents of the file.
 
 If an **Event** is to be canceled by the user, the message informing the server of that **MUST** be sent to another topic (`/user/cancel` by default), containing, in order:
+
 1. The **Mobile**'s ID.
+
 2. The string sequence `::`.
+
 3. The **Event**'s ID.
 
 The messages to describe the **Stationaries**' replies to **Events** **MUST** be sent to a separate topic (`/user/replies` by default) and contain the following:
+
 1. The **Stationary**'s ID.
+
 2. The string sequence `@`.
+
 3. The **Event**'s ID.
+
 4. Either `1` (agreement) or `0` (denial).
